@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KPI отдела · Апрель 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- Cinematic background -->
+<div class="bg-grid"></div>
+<div class="bg-glow bg-glow--1"></div>
+<div class="bg-glow bg-glow--2"></div>
+<div class="bg-glow bg-glow--3"></div>
+<canvas id="particles"></canvas>
+<div class="bg-noise"></div>
+
+<!-- Top bar -->
+<header class="topbar">
+  <div class="brand">
+    <span class="brand__dot"></span>
+    <span class="brand__title">REPOST · ANALYTICS</span>
+  </div>
+  <nav class="nav">
+    <a href="#overview">Обзор</a>
+    <a href="#dynamics">Динамика</a>
+    <a href="#incidents">Инциденты</a>
+    <a href="#works">Работы</a>
+    <a href="#summary">Итог</a>
+  </nav>
+  <div class="status">
+    <span class="status__pulse"></span>
+    <span>LIVE · Апрель 2026</span>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="overview">
+  <div class="hero__chrome reveal">
+    <span class="chrome__line"></span>
+    <span class="chrome__label">КВАРТАЛЬНЫЙ ОТЧЁТ · 04 / 2026</span>
+    <span class="chrome__line"></span>
+  </div>
+
+  <h1 class="hero__title">
+    <span class="word reveal" data-delay="0">KPI</span>
+    <span class="word reveal" data-delay="80">отдела</span>
+    <span class="word reveal hero__title--accent" data-delay="160">студии</span>
+  </h1>
+
+  <p class="hero__subtitle reveal" data-delay="240">
+    Стабильность инфраструктуры, инциденты, плановые работы и риски —
+    в одном кинематографичном представлении.
+  </p>
+
+  <div class="hero__kpi reveal" data-delay="320">
+    <div class="gauge">
+      <svg viewBox="0 0 220 220" class="gauge__svg">
+        <defs>
+          <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f7c948"/>
+            <stop offset="50%" stop-color="#f29c3a"/>
+            <stop offset="100%" stop-color="#ff5e5b"/>
+          </linearGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="4" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <circle cx="110" cy="110" r="92" class="gauge__track"/>
+        <circle cx="110" cy="110" r="92" class="gauge__bar" id="gaugeBar" filter="url(#glow)"/>
+      </svg>
+      <div class="gauge__center">
+        <div class="gauge__value"><span id="kpiValue">0</span><span class="gauge__pct">%</span></div>
+        <div class="gauge__label">Итоговый KPI</div>
+        <div class="gauge__verdict" id="kpiVerdict">Нормально</div>
+      </div>
+    </div>
+
+    <div class="hero__cards">
+      <div class="kcard">
+        <div class="kcard__label">Аптайм</div>
+        <div class="kcard__value"><span data-counter="99.98" data-decimals="2">0.00</span><span class="kcard__unit">%</span></div>
+        <div class="kcard__hint">цель ≥ 99.5%</div>
+        <div class="kcard__trend kcard__trend--up">▲ выше цели</div>
+      </div>
+      <div class="kcard">
+        <div class="kcard__label">Инциденты</div>
+        <div class="kcard__value"><span data-counter="1">0</span></div>
+        <div class="kcard__hint">из них критических: 0</div>
+        <div class="kcard__trend kcard__trend--neutral">● под контролем</div>
+      </div>
+      <div class="kcard">
+        <div class="kcard__label">MTTR</div>
+        <div class="kcard__value"><span data-counter="10">0</span><span class="kcard__unit">мин</span></div>
+        <div class="kcard__hint">цель ≤ 30 мин</div>
+        <div class="kcard__trend kcard__trend--up">▲ в 3× быстрее цели</div>
+      </div>
+      <div class="kcard">
+        <div class="kcard__label">Простой</div>
+        <div class="kcard__value"><span data-counter="10">0</span><span class="kcard__unit">мин</span></div>
+        <div class="kcard__hint">за весь месяц (720 ч)</div>
+        <div class="kcard__trend kcard__trend--up">▲ 0.023% времени</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__scroll">
+    <span class="scroll__line"></span>
+    <span>прокрутка</span>
+  </div>
+</section>
+
+<!-- Dynamics -->
+<section class="section" id="dynamics">
+  <div class="section__head reveal">
+    <span class="section__num">01</span>
+    <div>
+      <h2 class="section__title">Динамика KPI по дням</h2>
+      <p class="section__sub">30 точек апреля. Просадка 24 апреля — единственный сетевой инцидент месяца.</p>
+    </div>
+  </div>
+
+  <div class="chart-frame reveal">
+    <div class="chart-frame__chrome">
+      <span></span><span></span><span></span>
+      <em>kpi_daily.april2026.json</em>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="kpiChart"></canvas>
+    </div>
+  </div>
+
+  <div class="dynamics-stats reveal">
+    <div class="stat">
+      <div class="stat__num">29</div>
+      <div class="stat__label">дней без инцидентов</div>
+    </div>
+    <div class="stat stat--accent">
+      <div class="stat__num">1</div>
+      <div class="stat__label">инцидент 24 апреля</div>
+    </div>
+    <div class="stat">
+      <div class="stat__num">99.98<small>%</small></div>
+      <div class="stat__label">средний аптайм месяца</div>
+    </div>
+    <div class="stat">
+      <div class="stat__num">10<small>мин</small></div>
+      <div class="stat__label">суммарный простой</div>
+    </div>
+  </div>
+</section>
+
+<!-- Composition -->
+<section class="section" id="composition">
+  <div class="section__head reveal">
+    <span class="section__num">02</span>
+    <div>
+      <h2 class="section__title">Из чего собран итоговый KPI</h2>
+      <p class="section__sub">Взвешенная сумма четырёх компонентов согласно настройкам отчёта.</p>
+    </div>
+  </div>
+
+  <div class="composition">
+    <div class="comp-list reveal">
+      <div class="comp-item" style="--w:45%">
+        <div class="comp-item__head">
+          <span class="comp-item__dot" style="background:#f7c948"></span>
+          <span class="comp-item__name">Аптайм</span>
+          <span class="comp-item__weight">вес 0.45</span>
+        </div>
+        <div class="comp-item__bar"><span style="width:99.98%"></span></div>
+        <div class="comp-item__meta"><b>99.98%</b> · максимальный вклад в итог</div>
+      </div>
+      <div class="comp-item" style="--w:20%">
+        <div class="comp-item__head">
+          <span class="comp-item__dot" style="background:#3ecf8e"></span>
+          <span class="comp-item__name">Инциденты</span>
+          <span class="comp-item__weight">вес 0.20</span>
+        </div>
+        <div class="comp-item__bar"><span style="width:90%"></span></div>
+        <div class="comp-item__meta"><b>1 инцидент</b> · 0 критических</div>
+      </div>
+      <div class="comp-item" style="--w:15%">
+        <div class="comp-item__head">
+          <span class="comp-item__dot" style="background:#5b8cff"></span>
+          <span class="comp-item__name">MTTR</span>
+          <span class="comp-item__weight">вес 0.15</span>
+        </div>
+        <div class="comp-item__bar"><span style="width:100%"></span></div>
+        <div class="comp-item__meta"><b>10 мин</b> · в 3 раза быстрее цели</div>
+      </div>
+      <div class="comp-item" style="--w:20%">
+        <div class="comp-item__head">
+          <span class="comp-item__dot" style="background:#ff5e5b"></span>
+          <span class="comp-item__name">Выполнение работ</span>
+          <span class="comp-item__weight">вес 0.20</span>
+        </div>
+        <div class="comp-item__bar"><span style="width:0%"></span></div>
+        <div class="comp-item__meta"><b>0%</b> · работа в процессе, факт-дата 30.04</div>
+      </div>
+    </div>
+
+    <div class="comp-radar reveal">
+      <canvas id="radarChart"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- Incidents case file -->
+<section class="section" id="incidents">
+  <div class="section__head reveal">
+    <span class="section__num">03</span>
+    <div>
+      <h2 class="section__title">Инциденты месяца</h2>
+      <p class="section__sub">Один зафиксированный кейс. Сеть. Высокая критичность. Закрыт.</p>
+    </div>
+  </div>
+
+  <article class="case reveal">
+    <div class="case__header">
+      <div class="case__id">#001</div>
+      <div class="case__chip case__chip--high">ВЫСОКИЙ</div>
+      <div class="case__chip case__chip--closed">ЗАКРЫТ</div>
+      <div class="case__time">24 апреля 2026 · 08:00 — 08:10 · 10 мин</div>
+    </div>
+
+    <h3 class="case__title">Пропал интернет</h3>
+
+    <div class="case__grid">
+      <div class="case__cell">
+        <div class="case__lbl">Категория</div>
+        <div class="case__val">Сеть</div>
+      </div>
+      <div class="case__cell">
+        <div class="case__lbl">Влияние</div>
+        <div class="case__val">Контакт-центр, местные телеканалы и биллинговые системы лишены доступа</div>
+      </div>
+      <div class="case__cell">
+        <div class="case__lbl">Действия</div>
+        <div class="case__val">Переключение интернет-канала на резервного провайдера</div>
+      </div>
+      <div class="case__cell">
+        <div class="case__lbl">Ответственный</div>
+        <div class="case__val">Фирдавс</div>
+      </div>
+      <div class="case__cell case__cell--full">
+        <div class="case__lbl">Примечание</div>
+        <div class="case__val">После восстановления основного интернет-провайдера необходимо переключить канал обратно.</div>
+      </div>
+    </div>
+
+    <div class="case__timeline">
+      <div class="tl-item tl-item--start">
+        <div class="tl-time">08:00</div>
+        <div class="tl-text">Обнаружено пропадание интернет-соединения</div>
+      </div>
+      <div class="tl-item tl-item--mid">
+        <div class="tl-time">08:03</div>
+        <div class="tl-text">Диагностика, идентификация провайдера как источника</div>
+      </div>
+      <div class="tl-item tl-item--mid">
+        <div class="tl-time">08:07</div>
+        <div class="tl-text">Переключение на резервного провайдера</div>
+      </div>
+      <div class="tl-item tl-item--end">
+        <div class="tl-time">08:10</div>
+        <div class="tl-text">Сервисы восстановлены, инцидент закрыт</div>
+      </div>
+    </div>
+  </article>
+
+  <div class="cat-grid reveal">
+    <div class="cat-grid__title">Распределение по категориям</div>
+    <div class="cat-grid__items">
+      <div class="cat cat--active"><span class="cat__name">Сеть</span><span class="cat__num">1</span></div>
+      <div class="cat"><span class="cat__name">Оборудование</span><span class="cat__num">0</span></div>
+      <div class="cat"><span class="cat__name">Сервер</span><span class="cat__num">0</span></div>
+      <div class="cat"><span class="cat__name">ПО</span><span class="cat__num">0</span></div>
+      <div class="cat"><span class="cat__name">Вещание</span><span class="cat__num">0</span></div>
+      <div class="cat"><span class="cat__name">Питание</span><span class="cat__num">0</span></div>
+      <div class="cat"><span class="cat__name">Чел. фактор</span><span class="cat__num">0</span></div>
+      <div class="cat"><span class="cat__name">Прочее</span><span class="cat__num">0</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Works -->
+<section class="section" id="works">
+  <div class="section__head reveal">
+    <span class="section__num">04</span>
+    <div>
+      <h2 class="section__title">Плановые работы</h2>
+      <p class="section__sub">В журнале одна задача — серверная инфраструктура.</p>
+    </div>
+  </div>
+
+  <div class="works-status reveal">
+    <div class="ws"><div class="ws__num">0</div><div class="ws__label">Запланировано</div></div>
+    <div class="ws ws--accent"><div class="ws__num">1</div><div class="ws__label">В работе</div></div>
+    <div class="ws"><div class="ws__num">0</div><div class="ws__label">Выполнено</div></div>
+    <div class="ws"><div class="ws__num">0</div><div class="ws__label">Отложено</div></div>
+  </div>
+
+  <article class="task reveal">
+    <div class="task__head">
+      <span class="task__chip">Серверы</span>
+      <span class="task__chip task__chip--prio">Средний приоритет</span>
+      <span class="task__chip task__chip--inwork">В работе</span>
+    </div>
+    <h3 class="task__title">Составление схемы серверной комнаты</h3>
+    <div class="task__meta">
+      <div><span>План</span><b>23.04.2026</b></div>
+      <div><span>Факт</span><b>30.04.2026</b></div>
+      <div><span>Исполнители</span><b>Умед и Фирдавс</b></div>
+      <div><span>Старт</span><b>23.03.2026</b></div>
+    </div>
+    <div class="task__progress">
+      <div class="task__progress-bar"><span style="width:75%"></span></div>
+      <span class="task__progress-pct">~75%</span>
+    </div>
+    <div class="task__note">Задача в финальной стадии — окончание ожидается 30 апреля.</div>
+  </article>
+</section>
+
+<!-- Risks & Equipment -->
+<section class="section" id="risks">
+  <div class="section__head reveal">
+    <span class="section__num">05</span>
+    <div>
+      <h2 class="section__title">Оборудование и риски</h2>
+      <p class="section__sub">Журналы оборудования и рисков на конец периода — без открытых записей.</p>
+    </div>
+  </div>
+
+  <div class="dual">
+    <div class="panel reveal">
+      <div class="panel__title">Состояние оборудования</div>
+      <div class="panel__rows">
+        <div class="prow"><span class="prow__dot prow__dot--ok"></span>Норма<b>0</b></div>
+        <div class="prow"><span class="prow__dot prow__dot--warn"></span>Предупреждение<b>0</b></div>
+        <div class="prow"><span class="prow__dot prow__dot--crit"></span>Критично<b>0</b></div>
+        <div class="prow"><span class="prow__dot prow__dot--off"></span>Выключено<b>0</b></div>
+      </div>
+      <div class="panel__hint">Журнал оборудования не заполнен — рекомендуется внести инвентарь в следующем отчётном цикле.</div>
+    </div>
+
+    <div class="panel reveal">
+      <div class="panel__title">Открытые риски</div>
+      <div class="panel__rows">
+        <div class="prow"><span class="prow__dot prow__dot--ok"></span>Низкий<b>0</b></div>
+        <div class="prow"><span class="prow__dot prow__dot--warn"></span>Средний<b>0</b></div>
+        <div class="prow"><span class="prow__dot prow__dot--crit"></span>Высокий<b>0</b></div>
+        <div class="prow"><span class="prow__dot prow__dot--off"></span>Критический<b>0</b></div>
+      </div>
+      <div class="panel__hint">Активные риски не зарегистрированы. Следует учесть в плане резервирование интернет-канала.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Summary -->
+<section class="section" id="summary">
+  <div class="section__head reveal">
+    <span class="section__num">06</span>
+    <div>
+      <h2 class="section__title">Итог месяца</h2>
+      <p class="section__sub">Управленческая сводка для руководства.</p>
+    </div>
+  </div>
+
+  <div class="verdict reveal">
+    <div class="verdict__rating">
+      <div class="verdict__big">79<span>%</span></div>
+      <div class="verdict__label">ИТОГОВЫЙ KPI</div>
+      <div class="verdict__tag">НОРМАЛЬНО · ЕСТЬ ЗОНЫ РОСТА</div>
+    </div>
+    <div class="verdict__text">
+      <h3>Краткая сводка</h3>
+      <p>
+        Апрель 2026 пройден стабильно: фактический аптайм <b>99.98%</b> превышает целевой 99.5%.
+        Зафиксирован один сетевой инцидент 24 апреля, устранён за <b>10 минут</b> переключением
+        на резервного интернет-провайдера — это в три раза быстрее целевого MTTR.
+      </p>
+      <h3>Зоны роста</h3>
+      <ul>
+        <li>Завершить и закрыть работу по схеме серверной комнаты до конца месяца.</li>
+        <li>Переключить интернет-канал обратно на основного провайдера после восстановления.</li>
+        <li>Заполнить журналы оборудования и рисков — повысит точность KPI.</li>
+        <li>Рассмотреть постоянное резервирование сети (BGP / автоматический failover).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot__line"></div>
+  <div class="foot__inner">
+    <div>REPOST · Аналитика отдела · Апрель 2026</div>
+    <div>Источник: <code>otchet.xlsx</code> · автоматическая визуализация</div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
